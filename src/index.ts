@@ -58,6 +58,11 @@ export class ActionQueue {
   private running = false;
   private readonly pending: QueueJob[] = [];
   private readonly listeners = new Set<QueueListener>();
+  private snapshot: QueueSnapshot = {
+    isRunning: false,
+    pendingCount: 0,
+    activeCount: 0
+  };
 
   enqueue<TResult>(task: ActionTask<TResult>, options: EnqueueOptions = {}): Promise<TResult> {
     const strategy = options.strategy ?? 'enqueue';
@@ -85,11 +90,7 @@ export class ActionQueue {
   }
 
   getSnapshot(): QueueSnapshot {
-    return {
-      isRunning: this.running,
-      pendingCount: this.pending.length,
-      activeCount: Number(this.running) + this.pending.length
-    };
+    return this.snapshot;
   }
 
   subscribe(listener: QueueListener): () => void {
@@ -134,6 +135,12 @@ export class ActionQueue {
   }
 
   private emit(): void {
+    this.snapshot = {
+      isRunning: this.running,
+      pendingCount: this.pending.length,
+      activeCount: Number(this.running) + this.pending.length
+    };
+
     for (const listener of this.listeners) {
       listener();
     }

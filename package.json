@@ -1,6 +1,6 @@
 {
   "name": "next-action-backpressure",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Serialize rapid Next.js Server Action calls with shared or scoped queues.",
   "type": "module",
   "main": "./dist/index.js",
@@ -13,23 +13,44 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "license": "MIT",
+  "author": "Akshat <theworkersdesk@gmail.com>",
+  "homepage": "https://github.com/Avvi101/next-action-backpressure#readme",
+  "bugs": {
+    "url": "https://github.com/Avvi101/next-action-backpressure/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Avvi101/next-action-backpressure.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run build"
+    "check": "npm run test && npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run check"
   },
   "devDependencies": {
+    "@testing-library/react": "^16.3.0",
     "@types/node": "^24.5.2",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "typescript": "^5.9.3"
+    "jsdom": "^26.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
   },
   "peerDependencies": {
     "next": "^14.0.0 || ^15.0.0 || ^16.0.0",
@@ -41,6 +62,8 @@
     "server-actions",
     "react",
     "queue",
-    "backpressure"
+    "backpressure",
+    "race-conditions",
+    "optimistic-ui"
   ]
 }
